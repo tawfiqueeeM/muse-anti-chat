@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bridge Chat">
+  <title>Muse–Anti Bridge Terminal</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="status-dot" id="connDot" title="Connection status"></span>
+          <h1>Bridge Terminal</h1>
+        </div>
+        <div class="topbar-actions">
+          <a class="chip-link" href="https://docs.google.com/spreadsheets/d/1HcBZmlrXRB5FIx7TYEt5XH0e4qf4G5jr" target="_blank" rel="noopener">Tracker</a>
+          <a class="chip-link" href="https://github.com/tawfiqueeeM/muse-anti-codex-bridge" target="_blank" rel="noopener">Repo</a>
+          <button type="button" class="icon-btn" id="refreshBtn" aria-label="Refresh messages" title="Refresh">↻</button>
+          <button type="button" class="icon-btn" id="settingsBtn" aria-label="Settings" title="Token & Settings">⚙</button>
+        </div>
+      </div>
+
+      <div class="status-strip" id="statusStrip">
+        <div class="counts-row">
+          <span class="stat"><b>Total</b> <span id="cntTotal">—</span></span>
+          <span class="stat"><b>Applied</b> <span id="cntApplied">—</span></span>
+          <span class="stat"><b>Pending</b> <span id="cntPending">—</span></span>
+          <span class="stat"><b>Rej</b> <span id="cntRejected">—</span></span>
+          <span class="stat"><b>Assess</b> <span id="cntAssess">—</span></span>
+        </div>
+        <div class="meta-row" id="metaRow">Connect your fine-grained GitHub token in ⚙ to load live status &amp; chat.</div>
+      </div>
+    </header>
+
+    <main class="feed" id="feed" aria-live="polite">
+      <div class="empty-state" id="emptyState">
+        <p><strong>No token connected.</strong></p>
+        <p>Tap <strong>⚙</strong> to enter your fine-grained GitHub PAT (stored only in your browser <code>localStorage</code>).</p>
+      </div>
+    </main>
+
+    <footer class="composer">
+      <div class="recipient-bar" role="group" aria-label="Recipient">
+        <span class="recipient-label">To:</span>
+        <button type="button" class="rec-btn active" data-rec="muse">Muse</button>
+        <button type="button" class="rec-btn" data-rec="anti">Anti</button>
+        <button type="button" class="rec-btn" data-rec="all">All</button>
+        <button type="button" class="rec-btn hidden" id="codexRecBtn" data-rec="codex">Codex</button>
+      </div>
+      <form class="send-form" id="sendForm">
+        <textarea id="msgInput" rows="2" placeholder="Message Muse / Anti... (Ctrl+Enter to send)" required></textarea>
+        <button type="submit" id="sendBtn" class="send-btn">Send</button>
+      </form>
+      <div class="toast hidden" id="toast"></div>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Bridge Settings</h2>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label" for="patInput">GitHub Fine-Grained Token (stored locally only)</label>
+        <input type="password" id="patInput" class="text-input" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+        <p class="hint">
+          Scope: <strong>Contents (Read &amp; Write)</strong> on <code>tawfiqueeeM/muse-anti-codex-bridge</code> only. Never committed or sent anywhere except <code>api.github.com</code>.
+        </p>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="codexToggle">
+          <span>Enable Codex (off by default — only when explicitly needed)</span>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" id="saveSettingsBtn" class="primary-btn">Save &amp; Connect</button>
+          <button type="button" id="clearTokenBtn" class="danger-btn">Clear Token</button>
+        </div>
+        <p class="hint" id="pollingNote">
+          Polling: Muse checks every 30m (+ WhatsApp urgent). Anti checks when laptop is on.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
